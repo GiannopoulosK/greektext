@@ -36,6 +36,6 @@ def test_readme_lists_the_cli_subcommands(capsys: pytest.CaptureFixture[str]) ->
     listed = re.search(r"^Subcommands: (.+?)\.", readme, re.MULTILINE | re.DOTALL)
     assert listed is not None
     main([])  # no subcommand: prints the help
-    commands = re.findall(r"^    ([a-z]+) ", capsys.readouterr().err, re.MULTILINE)
+    commands = re.findall(r"^    ([a-z]+)\b", capsys.readouterr().err, re.MULTILINE)
     assert commands
     assert re.findall(r"`(\w+)`", listed.group(1)) == commands

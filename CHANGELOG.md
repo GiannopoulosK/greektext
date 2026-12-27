@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-23
+## [1.0.0] - 2026-12-27
 
 First release on PyPI. The public API is `greektext.__all__` and the `greektext` command.
 
@@ -25,7 +25,8 @@ First release on PyPI. The public API is `greektext.__all__` and the `greektext`
 - `upper` keeps the accent on the disjunctive "ή" ("or"): `Μάιο ή Ιούνιο` becomes
   `ΜΑΪΟ Ή ΙΟΥΝΙΟ`, so it is not read as the article `Η`.
 - `to_latin` writes a single capital letter next to an all-caps word in all caps:
-  `Θ. ΠΑΠΑΔΟΠΟΥΛΟΣ` becomes `TH. PAPADOPOULOS` instead of `Th. PAPADOPOULOS`.
+  `Θ. ΠΑΠΑΔΟΠΟΥΛΟΣ` becomes `TH. PAPADOPOULOS` instead of `Th. PAPADOPOULOS`. Several
+  initials in a row all follow the word: `Χ. Θ. ΨΑΛΤΗΣ` becomes `CH. TH. PSALTIS`.
 - The source distribution includes the docs, benchmark and contributing guide, so the
   documentation examples are tested from the sdist too.
 

@@ -95,6 +95,9 @@ class TestElot743:
             # a single capital letter takes the case of an all-caps neighbour
             ("Θ. ΠΑΠΑΔΟΠΟΥΛΟΣ", "TH. PAPADOPOULOS"),
             ("ΠΑΠΑΔΟΠΟΥΛΟΣ Θ.", "PAPADOPOULOS TH."),
+            ("Χ. Θ. ΨΑΛΤΗΣ", "CH. TH. PSALTIS"),  # ... past other single capitals
+            ("ΨΑΛΤΗΣ Χ.Θ.", "PSALTIS CH.TH."),
+            ("Χ. Θ. Ψάλτης ΨΑΛΤΗΣ", "Ch. Th. Psaltis PSALTIS"),
             ("Θ. Smith ΠΑΠΑ", "Th. Smith PAPA"),  # other letters stop the search
             ("Ψ Θ", "Ps Th"),
             ("Η ΘΕΣΗ ΤΟΥ Χ", "I THESI TOU CH"),

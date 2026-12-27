@@ -219,16 +219,13 @@ def transliterate(text: str, scheme: Scheme) -> str:
         else:
             segments.append(item)
 
-    caps = [isinstance(s, list) and _is_caps_word(s) for s in segments]
+    caps = _caps_segments(segments)
     out: list[str] = []
-    for k, segment in enumerate(segments):
+    for segment, all_caps in zip(segments, caps, strict=True):
         if isinstance(segment, str):
             out.append(segment)
-            continue
-        all_caps = caps[k] or (
-            len(segment) == 1 and segment[0].upper and _caps_neighbour(segments, caps, k)
-        )
-        out.append(_word_to_latin(segment, scheme, all_caps))
+        else:
+            out.append(_word_to_latin(segment, scheme, all_caps))
     return "".join(out)
 
 
@@ -236,24 +233,27 @@ def _is_caps_word(word: list[_Letter]) -> bool:
     return len(word) >= 2 and all(letter.upper for letter in word)
 
 
-def _caps_neighbour(segments: list[list[_Letter] | str], caps: list[bool], k: int) -> bool:
-    """Is the nearest Greek word before or after ``segments[k]`` written in all caps?
+def _caps_segments(segments: list[list[_Letter] | str]) -> list[bool]:
+    """Which segments are Greek words to write in all caps?
 
-    The search stops at text containing other letters, so "Θ. Smith" is not affected by a
-    capitalised Greek word further away.
+    All-caps words are, and so is a single capital letter whose nearest Greek word before or
+    after is one. Other single capitals in between are skipped, so every initial in
+    "Χ. Θ. ΨΑΛΤΗΣ" counts. Text containing other letters ends the search, so "Θ. Smith" is not
+    affected by a capitalised Greek word further away.
     """
-    for step in (-1, 1):
-        j = k + step
-        while 0 <= j < len(segments):
-            segment = segments[j]
-            if isinstance(segment, list):
-                if caps[j]:
-                    return True
-                break
-            if any(ch.isalpha() for ch in segment):
-                break
-            j += step
-    return False
+    caps = [isinstance(s, list) and _is_caps_word(s) for s in segments]
+    result = caps.copy()
+    for order in (range(len(segments)), range(len(segments) - 1, -1, -1)):
+        near_caps = False
+        for k in order:
+            segment = segments[k]
+            if isinstance(segment, str):
+                near_caps = near_caps and not any(ch.isalpha() for ch in segment)
+            elif len(segment) == 1 and segment[0].upper:
+                result[k] = result[k] or near_caps
+            else:
+                near_caps = caps[k]
+    return result
 
 
 #: Removed / rewritten before transliterating.

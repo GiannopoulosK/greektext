@@ -60,5 +60,6 @@ Case follows the source word. A Greek word in all caps (two or more letters) giv
 letter of its output: `Θεσσαλονίκη` → `Thessaloniki`, `Χανιά` → `Chania`, `Ψ` → `Ps`.
 
 A single capital letter is ambiguous, so it follows its nearest Greek neighbour: next to an
-all-caps word it is part of an all-caps line (`Θ. ΠΑΠΑΔΟΠΟΥΛΟΣ` → `TH. PAPADOPOULOS`),
+all-caps word it is part of an all-caps line (`Θ. ΠΑΠΑΔΟΠΟΥΛΟΣ` → `TH. PAPADOPOULOS`, and with
+several initials `Χ. Θ. ΨΑΛΤΗΣ` → `CH. TH. PSALTIS`),
 otherwise it is a capital (`Θ. Παπαδόπουλος` → `Th. Papadopoulos`).

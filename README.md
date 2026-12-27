@@ -149,8 +149,7 @@ not-greek
 not Greek
 ```
 
-Subcommands: `normalize`, `strip`, `fold`, `upper`, `lower`, `latin`, `greek`, `key`, `slug`,
-`detect`. Exit codes: 0 success, 1 `detect` negative, 2 usage error.
+Subcommands: `normalize`, `strip`, `fold`, `upper`, `lower`, `latin`, `key`, `slug`, `detect`. Exit codes: 0 success, 1 `detect` negative, 2 usage error.
 
 ## Django, search and keyword matching
 
